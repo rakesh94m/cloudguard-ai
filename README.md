@@ -1,6 +1,6 @@
 <div align="center">
 
-# CloudGuard AI 🛡️
+# CloudGuard AI ️
 
 **Autonomous FinOps & SecOps Agent for Enterprise Cloud Infrastructure**
 
@@ -12,7 +12,7 @@ An MCP server that lets any LLM audit cloud spend, detect security exposure, and
 [![Node](https://img.shields.io/badge/Node-18%2B-339933?style=for-the-badge&logo=node.js&logoColor=white)](https://nodejs.org/)
 ![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
 
-**Track:** 🤖 Enterprise AI & Workplace Automation
+**Track:** Enterprise AI & Workplace Automation
 **Event:** NitroStack × Amrita University Hackathon 2026
 
 </div>
@@ -56,7 +56,7 @@ Finding these requires correlating four separate data sources — inventory, uti
 
 ## What CloudGuard AI Does
 
-### 💰 Cost Waste Detection (FinOps)
+### Cost Waste Detection (FinOps)
 
 Correlates hourly cost rates against CPU utilization telemetry to surface infrastructure that costs money without doing work.
 
@@ -67,7 +67,7 @@ Correlates hourly cost rates against CPU utilization telemetry to surface infras
 
 The threshold is an *input*, not a constant. The reasoning about what the numbers mean happens in the model, which is the entire point of exposing this over MCP instead of writing a dashboard.
 
-### 🔐 Security Posture Assessment (SecOps)
+### Security Posture Assessment (SecOps)
 
 Audits findings across severity tiers and resolves them to accountable humans.
 
@@ -76,7 +76,7 @@ Audits findings across severity tiers and resolves them to accountable humans.
 - Resolves resource ownership through an enterprise directory lookup — by user ID, team name, or partial name match
 - Surfaces escalation contacts so alerts route to a team lead, not into a void
 
-### 🔧 Remediation Workflow
+### Remediation Workflow
 
 Generates the fix, files the ticket, notifies the channel, and closes the loop.
 
@@ -86,7 +86,7 @@ Generates the fix, files the ticket, notifies the channel, and closes the loop.
 - Closes resolved GitHub issues programmatically with `state_reason: completed`
 - Exposes a single atomic `run_full_secops_audit` that chains the entire pipeline for one-command execution
 
-### 📊 Executive Reporting
+### Executive Reporting
 
 Compiles a posture scorecard suitable for a leadership readout: overall security score, per-framework compliance percentages (SOC 2 Type II, CIS AWS Foundations, HIPAA), financial impact, and live telemetry health.
 
@@ -111,87 +111,87 @@ Compiles a posture scorecard suitable for a leadership readout: overall security
 CloudGuard AI is a four-layer system. Each layer knows only about the one beneath it.
 
 ```
-┌─────────────────────────────────────────────────────────────────┐
-│  LAYER 4 — AI CLIENT                                            │
-│                                                                 │
-│  Claude Desktop  ·  ChatGPT Developer Mode  ·  NitroStudio      │
-│                                                                 │
-│  Role: reasoning engine. Holds zero business logic.             │
-│  Decides which tools to call, interprets results, drafts        │
-│  narrative summaries, requests human approval.                  │
-└────────────────────────────┬────────────────────────────────────┘
-                             │
-                  MCP Protocol over HTTP / SSE
-                             │
-┌────────────────────────────┴────────────────────────────────────┐
-│  LAYER 3 — MCP SURFACE                                          │
-│                                                                 │
-│  @Tool · @Resource · @Prompt decorators (@nitrostack/core)       │
-│  10 Tools  +  1 Resource  +  1 Prompt                           │
-│                                                                 │
-│  Zod schemas validate every input at runtime before it          │
-│  reaches domain logic. Schema is auto-published to the client.  │
-└────────────────────────────┬────────────────────────────────────┘
-                             │
-┌────────────────────────────┴────────────────────────────────────┐
-│  LAYER 2 — DOMAIN SERVICES                                      │
-│                                                                 │
-│  UtilizationService    → workload shape classification          │
-│  MockCloudService      → data adapter implementation            │
-│  CloudProviderAdapter  → swappable provider interface           │
-│  HumanApprovalGuard    → sign-off validation gate               │
-│  GitHub REST client    → issue create / patch / close           │
-│  Slack Block Kit client→ incident card dispatch                 │
-└────────────────────────────┬────────────────────────────────────┘
-                             │
-┌────────────────────────────┴────────────────────────────────────┐
-│  LAYER 1 — DATA SOURCES  (read-only)                            │
-│                                                                 │
-│  compute.json            → EC2 inventory, cost, owner tags      │
-│  metrics.json            → hourly CPU timeseries per instance   │
-│  security_findings.json  → audit results by severity            │
-│  org_directory.json      → teams, owners, escalation contacts   │
-│                                                                 │
-│  In production: AWS SDK → EC2 · RDS · S3 · Security Hub         │
-└─────────────────────────────────────────────────────────────────┘
+
+ LAYER 4 — AI CLIENT 
+ 
+ Claude Desktop · ChatGPT Developer Mode · NitroStudio 
+ 
+ Role: reasoning engine. Holds zero business logic. 
+ Decides which tools to call, interprets results, drafts 
+ narrative summaries, requests human approval. 
+
+ 
+ MCP Protocol over HTTP / SSE
+ 
+
+ LAYER 3 — MCP SURFACE 
+ 
+ @Tool · @Resource · @Prompt decorators (@nitrostack/core) 
+ 10 Tools + 1 Resource + 1 Prompt 
+ 
+ Zod schemas validate every input at runtime before it 
+ reaches domain logic. Schema is auto-published to the client. 
+
+ 
+
+ LAYER 2 — DOMAIN SERVICES 
+ 
+ UtilizationService → workload shape classification 
+ MockCloudService → data adapter implementation 
+ CloudProviderAdapter → swappable provider interface 
+ HumanApprovalGuard → sign-off validation gate 
+ GitHub REST client → issue create / patch / close 
+ Slack Block Kit client→ incident card dispatch 
+
+ 
+
+ LAYER 1 — DATA SOURCES (read-only) 
+ 
+ compute.json → EC2 inventory, cost, owner tags 
+ metrics.json → hourly CPU timeseries per instance 
+ security_findings.json → audit results by severity 
+ org_directory.json → teams, owners, escalation contacts 
+ 
+ In production: AWS SDK → EC2 · RDS · S3 · Security Hub 
+
 ```
 
 ### End-to-End Audit Sequence
 
 ```
 Human: "Execute the full SecOps audit"
-   │
-   ▼
+ 
+ 
 LLM recognizes intent, calls run_full_secops_audit()
-   │
-   ├──▶ Reads compute.json + metrics.json + security_findings.json
-   │
-   ├──▶ Correlates cost against utilization
-   │      └─ flags legacy-analytics-gpu, jenkins-build-executor-orphaned
-   │      └─ protects ml-training-cluster-master (periodic ML workload)
-   │
-   ├──▶ Resolves FIND-101 owner via org_directory.json
-   │
-   ├──▶ POST api.github.com/repos/{owner}/{repo}/issues
-   │      └─ P1 ticket created, labelled, assigned
-   │
-   └──▶ POST hooks.slack.com/services/...
-          └─ Block Kit card to #cloudguard-alerts
-             with [Approve & Apply] [Escalate to Lead]
-   │
-   ▼
+ 
+ Reads compute.json + metrics.json + security_findings.json
+ 
+ Correlates cost against utilization
+ flags legacy-analytics-gpu, jenkins-build-executor-orphaned
+ protects ml-training-cluster-master (periodic ML workload)
+ 
+ Resolves FIND-101 owner via org_directory.json
+ 
+ POST api.github.com/repos/{owner}/{repo}/issues
+ P1 ticket created, labelled, assigned
+ 
+ POST hooks.slack.com/services/...
+ Block Kit card to #cloudguard-alerts
+ with [Approve & Apply] [Escalate to Lead]
+ 
+ 
 LLM: "Found $4,250/mo waste across 2 instances. Filed issue #7.
-      Slack card posted. Approve remediation?"
-   │
-   ▼
+ Slack card posted. Approve remediation?"
+ 
+ 
 Human approves
-   │
-   ▼
+ 
+ 
 LLM calls remediate_security_leak({ issueNumber: 7 })
-   │
-   └──▶ PATCH github issue → state: closed, state_reason: completed
-   │
-   ▼
+ 
+ PATCH github issue → state: closed, state_reason: completed
+ 
+ 
 Audit closed. Full trail in GitHub + Slack.
 ```
 
@@ -288,8 +288,8 @@ npm run dev
 You should see:
 
 ```
-✅ Application initialized with 10 tools, 1 resources, 1 prompts
-🌐 MCP Streamable HTTP transport listening on http://localhost:3000/mcp
+ Application initialized with 10 tools, 1 resources, 1 prompts
+ MCP Streamable HTTP transport listening on http://localhost:3000/mcp
 ```
 
 | Endpoint | Purpose |
@@ -301,8 +301,8 @@ You should see:
 ### Verify
 
 ```bash
-npm run build        # compile TypeScript to dist/
-npm run start:prod   # run compiled output
+npm run build # compile TypeScript to dist/
+npm run start:prod # run compiled output
 ```
 
 ---
@@ -312,24 +312,24 @@ npm run start:prod   # run compiled output
 All configuration lives in `.env`. **No credential is ever hardcoded in source.**
 
 ```env
-# ─── Server ────────────────────────────────────────────────
+# Server 
 NODE_ENV=development
 PORT=3000
 
-# ─── Cloud Provider ────────────────────────────────────────
-CLOUD_PROVIDER=mock              # 'mock' | 'aws'
+# Cloud Provider 
+CLOUD_PROVIDER=mock # 'mock' | 'aws'
 MOCK_DATA_PATH=./data/mock
 
-# ─── GitHub Integration (optional) ─────────────────────────
+# GitHub Integration (optional) 
 GITHUB_TOKEN=
 GITHUB_REPO_OWNER=
 GITHUB_REPO_NAME=
 
-# ─── Slack Integration (optional) ──────────────────────────
+# Slack Integration (optional) 
 SLACK_WEBHOOK_URL=
 
-# ─── NitroCloud ────────────────────────────────────────────
-NITROSTACK_APP_MODE=openai       # set 'openai' for ChatGPT compatibility
+# NitroCloud 
+NITROSTACK_APP_MODE=openai # set 'openai' for ChatGPT compatibility
 AWS_REGION=us-east-1
 ```
 
@@ -350,7 +350,7 @@ AWS_REGION=us-east-1
 
 **Slack Incoming Webhook** — [api.slack.com/apps](https://api.slack.com/apps) → your app → *Incoming Webhooks* → *Add New Webhook to Workspace* → select the target channel.
 
-> ⚠️ **Never commit `.env`.** It is listed in `.gitignore`. If a credential is ever exposed, revoke it immediately at its source rather than relying on removing it from the repository — pushed secrets should be treated as compromised.
+> ️ **Never commit `.env`.** It is listed in `.gitignore`. If a credential is ever exposed, revoke it immediately at its source rather than relying on removing it from the repository — pushed secrets should be treated as compromised.
 
 ---
 
@@ -361,9 +361,9 @@ AWS_REGION=us-east-1
 1. Open **claude.ai** or **Claude Desktop**
 2. **Settings → Connectors → Add custom connector**
 3. Configure:
-   - **Name:** `CloudGuard AI`
-   - **URL:** `https://<your-app>.nitrocloud.app/mcp`
-   - **Advanced settings:** leave empty (no OAuth required)
+ - **Name:** `CloudGuard AI`
+ - **URL:** `https://<your-app>.nitrocloud.app/mcp`
+ - **Advanced settings:** leave empty (no OAuth required)
 4. **Add → Connect**
 5. In a new chat, enable CloudGuard AI from the tools menu
 6. Verify: *"List the tools available from CloudGuard AI"* — you should see all ten
@@ -375,10 +375,10 @@ Requires a Plus, Pro, or Enterprise subscription.
 1. **Settings → Apps & Connectors → Advanced → Developer Mode** `ON`
 2. **Create App**
 3. Configure:
-   - **Name:** `CloudGuard AI`
-   - **Description:** `Cloud cost and security anomaly detection`
-   - **MCP URL:** `https://<your-app>.nitrocloud.app/sse` ← note `/sse`, not `/mcp`
-   - **Authentication:** No Auth
+ - **Name:** `CloudGuard AI`
+ - **Description:** `Cloud cost and security anomaly detection`
+ - **MCP URL:** `https://<your-app>.nitrocloud.app/sse` ← note `/sse`, not `/mcp`
+ - **Authentication:** No Auth
 4. **Create App → Connect**
 5. Enable in a new Developer Mode chat — all ten tools auto-discover
 
@@ -387,8 +387,8 @@ Requires a Plus, Pro, or Enterprise subscription.
 Expose your local server with ngrok:
 
 ```bash
-npm run dev          # terminal 1
-ngrok http 3000      # terminal 2
+npm run dev # terminal 1
+ngrok http 3000 # terminal 2
 ```
 
 Register the ngrok HTTPS URL with `/mcp` or `/sse` appended. The URL rotates each session, so this is development-only.
@@ -461,52 +461,52 @@ This is the demo tool. One prompt, complete end-to-end pipeline, live external s
 
 ```
 cloudguard-ai/
-│
-├── README.md                                  ← you are here
-├── package.json
-├── tsconfig.json
-├── .env.example                               ← config template
-├── .gitignore
-│
-├── src/
-│   ├── index.ts                               ← MCP bootstrap; all 10 tools registered here
-│   │
-│   ├── modules/                               ← extracted domain logic (refactor in progress)
-│   │   ├── analysis/
-│   │   │   ├── analysis.tools.ts              ← inventory scan, waste calculation
-│   │   │   └── utilization.service.ts         ← workload shape classification
-│   │   ├── security/
-│   │   │   └── security.tools.ts              ← findings audit, severity filtering
-│   │   ├── remediation/
-│   │   │   ├── remediation.tools.ts           ← patch generation, issue closure
-│   │   │   ├── templates/
-│   │   │   │   ├── secure-bucket.tf.tmpl      ← S3 public access block
-│   │   │   │   ├── restrict-sg.tf.tmpl        ← security group ingress restriction
-│   │   │   │   └── terminate-instance.tf.tmpl ← instance teardown (draft only)
-│   │   │   └── docs/
-│   │   │       ├── IDEA.md
-│   │   │       └── README.md
-│   │   └── workflow/
-│   │       └── workflow.tools.ts              ← GitHub + Slack orchestration
-│   │
-│   ├── services/
-│   │   ├── cloud-provider.adapter.ts          ← swappable provider interface
-│   │   └── mock-cloud.service.ts              ← JSON-backed implementation
-│   │
-│   └── guards/
-│       └── human-approval.guard.ts            ← sign-off validation gate
-│
-├── data/
-│   └── mock/
-│       ├── compute.json                       ← 8 EC2 instances
-│       ├── metrics.json                       ← 168h CPU timeseries per instance
-│       ├── security_findings.json             ← 8 findings, critical → low
-│       └── org_directory.json                 ← teams, owners, escalation contacts
-│
-├── test-all.ts                                ← full suite
-├── test-person2.ts                            ← analysis module
-├── test-person3.ts                            ← security module
-└── test-person4.ts                            ← workflow module
+
+ README.md ← you are here
+ package.json
+ tsconfig.json
+ .env.example ← config template
+ .gitignore
+
+ src/
+ index.ts ← MCP bootstrap; all 10 tools registered here
+ 
+ modules/ ← extracted domain logic (refactor in progress)
+ analysis/
+ analysis.tools.ts ← inventory scan, waste calculation
+ utilization.service.ts ← workload shape classification
+ security/
+ security.tools.ts ← findings audit, severity filtering
+ remediation/
+ remediation.tools.ts ← patch generation, issue closure
+ templates/
+ secure-bucket.tf.tmpl ← S3 public access block
+ restrict-sg.tf.tmpl ← security group ingress restriction
+ terminate-instance.tf.tmpl ← instance teardown (draft only)
+ docs/
+ IDEA.md
+ README.md
+ workflow/
+ workflow.tools.ts ← GitHub + Slack orchestration
+ 
+ services/
+ cloud-provider.adapter.ts ← swappable provider interface
+ mock-cloud.service.ts ← JSON-backed implementation
+ 
+ guards/
+ human-approval.guard.ts ← sign-off validation gate
+
+ data/
+ mock/
+ compute.json ← 8 EC2 instances
+ metrics.json ← 168h CPU timeseries per instance
+ security_findings.json ← 8 findings, critical → low
+ org_directory.json ← teams, owners, escalation contacts
+
+ test-all.ts ← full suite
+ test-person2.ts ← analysis module
+ test-person3.ts ← security module
+ test-person4.ts ← workflow module
 ```
 
 ### Key Files
@@ -534,8 +534,8 @@ CloudGuard ships with a complete synthetic environment so the full pipeline runs
 
 | Instance | Rate | Expected Verdict |
 | :--- | ---: | :--- |
-| `legacy-analytics-gpu` | $1.20/hr | 🔴 **Waste** — GPU node, sustained low CPU |
-| `jenkins-build-executor-orphaned` | $0.768/hr | 🔴 **Waste** — abandoned build server |
+| `legacy-analytics-gpu` | $1.20/hr | **Waste** — GPU node, sustained low CPU |
+| `jenkins-build-executor-orphaned` | $0.768/hr | **Waste** — abandoned build server |
 | `ml-training-cluster-master` | $3.06/hr | 🟢 **Protected** — periodic ML workload, not idle |
 | `dev-sandbox-db-replica` | $0.52/hr | 🟢 Healthy |
 | `prod-k8s-worker-node-01` | $0.34/hr | 🟢 Healthy |
@@ -552,7 +552,7 @@ The spread from $0.04 to $3.06/hr is deliberate — it makes the cost-weighted r
 
 | ID | Severity | Finding |
 | :--- | :--- | :--- |
-| `FIND-101` | 🔴 CRITICAL | S3 bucket publicly readable |
+| `FIND-101` | CRITICAL | S3 bucket publicly readable |
 | `FIND-102` | 🟠 HIGH | SSH port 22 open to `0.0.0.0/0` |
 | `FIND-103` | 🟡 MEDIUM | Outdated OS kernel with known CVE |
 | *(+5 more)* | | Hardcoded keys, unencrypted volumes, IAM misconfigurations |
@@ -584,11 +584,11 @@ NitroCloud provides serverless hosting with a permanent HTTPS URL that survives 
 ### Method B — GitHub Continuous Deployment
 
 1. Push your repository:
-   ```bash
-   git add .
-   git commit -m "CloudGuard AI"
-   git push origin main
-   ```
+ ```bash
+ git add .
+ git commit -m "CloudGuard AI"
+ git push origin main
+ ```
 2. [NitroCloud Dashboard](https://nitrostack.ai/cloud) → **Apps → cloudguard-ai → MCP → Deployments**
 3. Under **Deploy from GitHub**, authorize the NitroStack GitHub App
 4. Connect `rakesh94m/cloudguard-ai`, branch `main`
@@ -596,7 +596,7 @@ NitroCloud provides serverless hosting with a permanent HTTPS URL that survives 
 
 Every push to `main` now triggers a live build.
 
-> ⚠️ **Critical:** copy every variable from your local `.env` into **NitroCloud → Settings → Environment Variables**. Your `.env` is gitignored and will not be deployed. Without this, GitHub and Slack integrations return `skipped` in production.
+> ️ **Critical:** copy every variable from your local `.env` into **NitroCloud → Settings → Environment Variables**. Your `.env` is gitignored and will not be deployed. Without this, GitHub and Slack integrations return `skipped` in production.
 
 ### Verify
 
@@ -631,8 +631,8 @@ When an integration is unconfigured, the corresponding tool returns:
 
 ```json
 {
-  "status": "skipped",
-  "message": "GitHub integration not configured. Set GITHUB_TOKEN, GITHUB_REPO_OWNER, and GITHUB_REPO_NAME in your .env file."
+ "status": "skipped",
+ "message": "GitHub integration not configured. Set GITHUB_TOKEN, GITHUB_REPO_OWNER, and GITHUB_REPO_NAME in your .env file."
 }
 ```
 
@@ -681,10 +681,10 @@ Open `http://localhost:3001`. The Inspector lets you enumerate every registered 
 ### Test Suite
 
 ```bash
-npx tsx test-all.ts        # complete suite
-npx tsx test-person2.ts    # analysis module
-npx tsx test-person3.ts    # security module
-npx tsx test-person4.ts    # workflow module
+npx tsx test-all.ts # complete suite
+npx tsx test-person2.ts # analysis module
+npx tsx test-person3.ts # security module
+npx tsx test-person4.ts # workflow module
 ```
 
 ---
